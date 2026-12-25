@@ -1,0 +1,15 @@
+constraint: 用户还在用键鼠时，要他让开的票不叫号；他停手够久并倒数完才叫；倒数时一碰就取消，下次等得更久；他回来过之后新取的票要重新问他
+why: 用户正在打字时被抢走焦点，是做这个工具的起因。把放行当成马上开始、或让后来的票沾之前的光都会破坏它
+type: test
+tests:
+- av_waits_for_user_quiet_while_busy
+- av_waits_for_user_counts_down
+- av_waits_for_user_backs_off
+- av_waits_for_user_return_reasks_new
+- av_waits_for_user_release_ends_with_queue
+- av_waits_for_user_busy_user_reasks_new
+- av_waits_for_user_parked_reasks
+update_when: 等待的几档时长、倒数秒数变了
+gaps:
+- 用户在看视频、开会但没碰键鼠：听不出来，会照常开始倒数
+- 真实键鼠事件到规则这一段：测试直接喂给规则，靠真机流程验

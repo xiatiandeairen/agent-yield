@@ -1,0 +1,12 @@
+constraint: 等号的命令、占用者的会话、后台进程，任何一个被杀，或 agent 超过预估又两分钟不看票：队伍能继续往下叫，没有票时不再保持亮屏，活着的等号者票号和次序不变
+why: 会话随时会被关掉。票卡死，别的会话就一直等，屏幕也一直不熄，用户只能自己去找进程杀
+type: test
+tests:
+- av_survives_death_waiting
+- av_survives_death_holder
+- av_survives_death_rejoins
+- av_survives_death_silent_agent
+- av_survives_death_stuck_agent
+update_when: 两分钟这个假设被占用记录校准后改了
+gaps:
+- 进程退出有没有被察觉：测试直接告诉规则谁没了，靠真机流程验

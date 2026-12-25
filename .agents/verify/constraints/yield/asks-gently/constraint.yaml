@@ -1,0 +1,12 @@
+constraint: 放行提示错过后，用户在用电脑时隔 30 秒、1 分钟、3 分钟各补一次，之后不再弹；该补时人不在就等他回来一动再弹，不在他离开时耗掉次数；提示不会因为鼠标停在上面、人走了而一直留着；他刚收回放行后，原来的票重排不再追着问
+why: 用户原话"错过了也不要直接几分钟"，又说过"一直显示会很干扰我"。弹少了他错过，弹多了成打扰
+type: test
+tests:
+- av_asks_gently_three_more_times
+- av_asks_gently_waits_for_presence
+- av_asks_gently_hidden_typing_is_not_presence
+- av_asks_gently_hover_without_user_ends
+- av_asks_gently_silent_after_stop
+update_when: 补弹的间隔或次数改了
+gaps:
+- 提示真的画出来、响出声：靠真机看

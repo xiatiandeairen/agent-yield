@@ -1,0 +1,12 @@
+constraint: 多个会话同时取票：没放行时谁都不叫到号，放行提示合成一条；放行后任何时刻最多一张票在占用，前一张没还或没停手就不叫下一张
+why: 两个 agent 同时动鼠标键盘会互相弄坏，用户也分不清谁在动。加新的叫号入口、改放行时机最容易破坏它
+type: test
+tests:
+- av_one_at_a_time_asks_once_before_release
+- av_one_at_a_time_never_overlaps
+- av_one_at_a_time_next_starts_at_once
+- av_yields_on_touch_reclaims_at_once
+update_when: 允许不同资源同时占用
+gaps:
+- 没取票就直接占用的 agent：ay 不拦截操作
+- 两个后台进程同时存在：靠文件锁，只在真机流程里验过

@@ -1,0 +1,9 @@
+constraint: 只占画面或剪贴板的票，放行后不等停手、不倒数；占用中用户照常打字移动鼠标，票不收回；队头在等用户停手时，后面这类票可以先做
+why: 用户能照常用的事还要他停手，就成了多余的打扰。把所有票一视同仁地处理会破坏它
+type: test
+tests:
+- av_shares_quietly_typing
+- av_shares_quietly_passes_blocked_head
+- av_shares_quietly_no_countdown
+gaps:
+- agent 把会抢鼠标的活报成只占画面：ay 不知道它在做什么

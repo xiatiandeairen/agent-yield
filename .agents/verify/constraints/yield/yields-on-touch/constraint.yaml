@@ -1,0 +1,10 @@
+constraint: 要用户让开的票占用中，用户一碰真实键鼠，票立刻收回；程序模拟的键鼠不算用户；被收回的用原号重排，仍排在后来的票前面
+why: 用户说过一碰就该让。把 agent 自己动鼠标当成用户会让它永远做不完，反过来用户就抢不回电脑
+type: test
+tests:
+- av_yields_on_touch_reclaims_at_once
+- av_yields_on_touch_only_hardware_counts
+- av_yields_on_touch_keeps_place
+gaps:
+- agent 收到收回后不停手：ay 只管票，停手靠 skill
+- 改键软件把真实按键重新发一遍、来源不再是硬件：没有这类软件可测
